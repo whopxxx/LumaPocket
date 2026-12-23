@@ -1,0 +1,27 @@
+# Local output and test artifacts
+/dist/
+/build-checks/
+/release/
+/artifacts/
+*.zip
+*.exe
+*.pdb
+*.obj
+*.log
+*.tmp
+*.bak
+*.user
+.vs/
+bin/
+obj/
+Thumbs.db
+Desktop.ini
+
+# Private profiles and personal exports
+studio.json
+studio.json.*
+*.buddy.json
+*.luma.json
+!/scenes/*.luma.json
+.env
+.env.*

@@ -1,0 +1,41 @@
+LumaPocket 3.3  |  Windows x64
+简体中文 · English below
+
+解压后双击 Luma.exe。程序使用系统 .NET Framework，界面和内置对话为中文。
+没有副屏也能使用预览、桌宠和游戏。三个场景示例放在 scenes 文件夹中。
+
+1. 首次打开时先在工作台选一个场景，拖动时钟，滚轮调整大小。
+2. 如需投屏，从 Windows 托盘退出 Coolleo Center Lite，点击「开始投屏」。
+3. 从「游乐场 → 口袋伙伴」选一个角色，按 Ctrl + Alt + B 在副屏和桌面之间切换。
+4. 关闭窗口默认收进托盘。要切回原版，先右键花形图标，选择「退出」。
+
+已验证单台 Coolleo SMP_V1_2_4 横屏，320 × 240，USB HID 1600:3006。
+默认读数中的温度来自 NVIDIA 显卡。部分指标可能因硬件或驱动不同而不可用。
+程序无需安装，设置保存在 %LOCALAPPDATA%\LumaPanel\studio.json。
+升级前请从托盘退出并备份该文件。若更换程序路径，请重新开关一次登录启动。
+
+中文指南
+https://github.com/whopxxx/LumaPocket/blob/v3.3.0/docs/guide.zh-CN.md
+
+English
+
+Extract the ZIP and run Luma.exe. The app uses Windows .NET Framework.
+The interface and dialogue are in Simplified Chinese. The English guide maps the labels.
+You can use the preview, desktop companions and games without the hardware.
+
+1. In 工作台 (Studio), choose a scene or drop one of the three JSON examples from scenes into the window.
+2. For hardware output, quit Coolleo Center Lite from the Windows tray. Click 开始投屏 (Start output).
+3. Choose 游乐场 → 口袋伙伴 (Playground → Pocket Buddy). Press Ctrl + Alt + B to move your buddy to the desktop or back.
+4. Closing the window normally keeps the app in the tray. Right-click the flower and choose 退出 (Quit) before switching back to Center Lite.
+
+Tested with one Coolleo SMP_V1_2_4 landscape panel, 320 × 240, USB HID 1600:3006.
+The temperature reading is from an NVIDIA GPU. Some metrics depend on hardware and drivers.
+Settings live in %LOCALAPPDATA%\LumaPanel\studio.json. Quit and back up that file before upgrading.
+If you move the executable, toggle sign-in startup off and on again to update its path.
+
+English guide
+https://github.com/whopxxx/LumaPocket/blob/v3.3.0/docs/guide.en.md
+
+Project & support
+https://github.com/whopxxx/LumaPocket
+https://github.com/whopxxx/LumaPocket/issues

@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-23",
+  "os": "Windows 11 x64",
+  "device": "Coolleo SMP_V1_2_4",
+  "centerLiteVersion": "5.1.013.1030",
+  "lumaVersion": "3.3",
+  "centerLite": {
+    "App": "Coolleo_Center_Lite",
+    "Processes": [
+      "Coolleo_Center_Lite",
+      "QtWebEngineProcess",
+      "QtWebEngineProcess",
+      "QtWebEngineProcess",
+      "QtWebEngineProcess",
+      "QtWebEngineProcess",
+      "QtWebEngineProcess",
+      "QtWebEngineProcess",
+      "SystemMonitor_Text"
+    ],
+    "LogicalProcessors": 14,
+    "WarmupSeconds": 20,
+    "Samples": 31,
+    "ElapsedSeconds": 29.98,
+    "PrivateMiBMedian": 1227.82,
+    "WorkingSetMiBMedian": 960.28,
+    "CpuPercent": 2.811
+  },
+  "luma": {
+    "App": "Luma",
+    "Processes": [
+      "Luma"
+    ],
+    "LogicalProcessors": 14,
+    "WarmupSeconds": 20,
+    "Samples": 31,
+    "ElapsedSeconds": 30.01,
+    "PrivateMiBMedian": 52.47,
+    "WorkingSetMiBMedian": 70.92,
+    "CpuPercent": 0.004
+  },
+  "centerLitePointSample": [
+    {
+      "name": "Coolleo_Center_Lite",
+      "number": 1,
+      "privateMiB": 655.2,
+      "sumWorkingSetMiB": 327.9
+    },
+    {
+      "name": "QtWebEngineProcess",
+      "number": 7,
+      "privateMiB": 332.4,
+      "sumWorkingSetMiB": 523.7
+    },
+    {
+      "name": "SystemMonitor_Text",
+      "number": 1,
+      "privateMiB": 114.0,
+      "sumWorkingSetMiB": 111.8
+    }
+  ]
+}
