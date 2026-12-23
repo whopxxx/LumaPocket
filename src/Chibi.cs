@@ -7,17 +7,19 @@ namespace Luma
     // All elements share a 200-unit stage, with the character's centre at x = 0.
     internal static partial class Chibi
     {
-        public static readonly string[] Names={"蜜桃学妹","榛果画家","樱庭巫女","杏仁团子","月光魔女","薄荷猫咪","奶油兔兔","极光音律"};
-        public static readonly string[] Faces={"圆颊星瞳","圆框雀斑","桃花丹凤","团子豆眼","冷月紫瞳","猫咪金瞳","水润垂眸","凌厉剑眉"};
-        static readonly int[] Irises={0xd95193,0x99643c,0xc83e58,0x442147,0x9651dc,0xffa612,0x5397f1,0x2ddac9};
-        public static readonly string[] HairNames={"高双马尾","苹果短发","姬式长直","双丸子","云朵卷发","侧编发","低双辫","高马尾"};
-        public static readonly string[] DressNames={"水手裙","背带裤","和风浴衣","盘扣唐装","星月斗篷","猫爪卫衣","花边围裙","未来飞行服"};
-        public static readonly string[] HatNames={"无","缎带蝴蝶结","贝雷帽","樱花发簪","绒球铃铛","魔女帽","猫耳","兔耳","机械耳机","星星发卡","花冠"};
-        public static readonly int[] HairColors={0xe88a9b,0x9d5b43,0x45406a,0x49353c,0x995dd1,0x68cdb8,0xf3be72,0x77aff7,0xd6c4de,0xdf673f,0x5448a0,0xffe6c5};
+        public static readonly string[] Names={"蜜桃学妹","榛果画家","樱庭巫女","杏仁团子","月光魔女","薄荷猫咪","奶油兔兔","极光音律","潮汐泡芙","白露小龙"};
+        public static readonly string[] Faces={"圆颊星瞳","圆框雀斑","桃花丹凤","团子豆眼","冷月紫瞳","猫咪金瞳","水润垂眸","凌厉剑眉","海盐泡泡眼","翡翠龙瞳"};
+        internal static readonly int[] Irises={0xd95193,0x99643c,0xc83e58,0x442147,0x9651dc,0xffa612,0x5397f1,0x2ddac9,0x2674ea,0x0eb996};
+        public static readonly string[] HairNames={"高双马尾","苹果短发","姬式长直","双丸子","云朵卷发","侧编发","低双辫","高马尾","海浪卷","流云长发"};
+        public static readonly string[] DressNames={"水手裙","背带裤","和风浴衣","盘扣唐装","星月斗篷","猫爪卫衣","花边围裙","未来飞行服","泡泡雨衣","玉兰云衫"};
+        public static readonly string[] HatNames={"无","缎带蝴蝶结","贝雷帽","樱花发簪","绒球铃铛","魔女帽","猫耳","兔耳","机械耳机","星星发卡","花冠","水母伞帽","碧玉龙角"};
+        public static readonly int[] HairColors={0xe88a9b,0x9d5b43,0x45406a,0x49353c,0x995dd1,0x68cdb8,0xf3be72,0x638fee,0xebedf9,0xdf673f,0x5448a0,0xffe6c5};
         public static readonly int[] DressColors={0xe3587b,0xf7983c,0xd53d55,0xd83545,0x54449c,0x31b899,0xf388ad,0x2f89db,0x5c64a4,0x875dc9,0x353950,0x87c356};
         public static int[] Preset(int id)
         {
             id=Index(id,Names.Length);
+            if(id==8)return new[]{8,8,11,7,8};
+            if(id==9)return new[]{9,9,12,8,5};
             return new[]{id,id,id+1,id,id};
         }
         static int Index(int n,int length){return n>=0 && n<length?n:0;}
@@ -40,33 +42,32 @@ namespace Luma
         {
             return Color.FromArgb((int)(a.R+(b.R-a.R)*f),(int)(a.G+(b.G-a.G)*f),(int)(a.B+(b.B-a.B)*f));
         }
-        static readonly Color Ink=C(0x36263e),Black=C(0x211c35),Cream=C(0xfff7e9),White=C(0xfffdfa);
-        static readonly Color Skin=C(0xffe4ca),Peach=C(0xfab798),Blush=C(0xff9d9d),Rose=C(0xeb5774);
+        static readonly Color Ink=C(0x462538),Black=C(0x211c35),Cream=C(0xfff7e9),White=C(0xfffdfa);
+        static readonly Color Skin=C(0xffe3d5),Peach=C(0xfab798),Blush=C(0xff9d9d),Rose=C(0xeb5774);
         static readonly Color Gold=C(0xffc74c),Ice=C(0x83f5ed);
 
         sealed partial class Painter
         {
             readonly Graphics g;
-            readonly int hair,dress,hat,mood,face,action;
-            readonly float stride;
+            readonly int dress,hat,mood;
+            readonly Anime.Portrait head;
             readonly float sway,breathe,tilt;
             readonly Gesture move;
-            readonly bool closed;
-            readonly Color h,hs,hh,hi,d,ds,dh,eye;
-            const float Outline=2.6f;
+
+            readonly Color h,hs,hh,d,ds,dh;
+            const float Outline=1.62f;
 
             public Painter(Graphics canvas,int frame,int mood,int hair,int dress,int hat,int hc,int dc,int face,BuddyPose pose)
             {
-                g=canvas;this.face=face;stride=pose.Stride;action=pose.Action;this.hair=hair;this.dress=dress;this.hat=hat;this.mood=mood;
+                g=canvas;this.dress=dress;this.hat=hat;this.mood=mood;
                 float phase=(float)((frame%48)*Math.PI/8);
                 sway=(float)Math.Sin(phase*(mood==3?2:mood==2?.5:1));
                 breathe=(float)Math.Cos(phase*(mood==3?2:1));
                 move=new Gesture(pose,mood,breathe);
                 tilt=(mood==1?2.4f:1.5f)*sway+move.Nod*.83f;
-                closed=mood==2 || frame%23==14;
-                h=C(hc);hs=Mix(h,Black,.31f);hh=Mix(h,Cream,.26f);hi=Mix(h,White,.53f);
+                head=new Anime.Portrait(g,hair+12,frame,mood,face+6,C(hc),C(dc),hat);
+                h=C(hc);hs=Mix(h,Black,.31f);hh=Mix(h,Cream,.26f);
                 d=C(dc);ds=Mix(d,Black,.33f);dh=Mix(d,Cream,.50f);
-                eye=C(Irises[face]);
             }
 
             // Filled ellipses, polygons and cubic outlines. Thin details use colour alone.
@@ -140,58 +141,6 @@ namespace Luma
                 g.Restore(state);
             }
 
-            void BackHair(int side)
-            {
-                float w=side*(sway*2.6f+move.Hair*.74f);
-                if(side<0){
-                    // Tuck the nape behind the ears, well above the chin.
-                    Shape(hs,-57,80,-57,23,56,21,57,80,
-                        58,108,44,117,31,120,29,111,14,106,0,107,
-                        -14,106,-29,111,-31,120,-44,117,-58,108,-57,80);
-                    if(hair==2 || hair==4){
-                        Shape(hs,-57,77,-62,113,-58,143,-68,157,-46,174,39,178,67,154,56,130,63,106,57,76);
-                        Stroke(h,3,-52,99,-50,124,-55,145,-55,153);
-                    }
-                }
-                if(hair==0 || hair==7&&side>0){
-                    float end=hair==7?169:152;
-                    Shape(hs,40,61, 60,29,91,51,86,89, 81,118,99+w,131,88+w,end-16,
-                        87+w,end-22,84+w,end-23,82+w,end-24, 87+w,end-17,83+w,end-8,70+w,end,
-                        72+w,end-9,62, end-7,59,122, 54,100,68,81,40,61);
-                    Tint(h,52,57, 73,37,87,69,82,91, 78,108,92+w,128,83+w,129,
-                        76+w,116,69,124,67,100, 71,73,59,62,52,57);
-                    Stroke(hh,4,69,59,74,60,79,70,78,79);
-                    Stroke(h,2,73,124,74,130,78+w,134,74+w,end-10);
-                    E(d,54,59,9,12,Outline);E(dh,56,55,4,4);
-                }else if(hair==1 || hair==7){
-                    Shape(hs,42,57,65,67,54,113,68+w,116,62,134,43,137,32,128,48,120,47,98,42,57);
-                    Tint(h,50,75,60,92,50,108,64+w,116,57,122,48,120,44,113);
-                }else if(hair==2){
-                    Shape(h,40,80,63,86,52,143,63+w,155,55+w,160,47+w,160,40,157);
-                    Stroke(hh,3,49,104,51,123,49,135,54+w,151);
-                }else if(hair==3){
-                    E(hs,side==1?52:53,51,23,22,Outline);E(h,55,47,19,17);
-                    Stroke(hh,4,52,34,64,35,70,45,69,49);
-                    Stroke(hs,2,48,35,52,46,59,50,72,51);
-                    Stroke(d,5,42,32,55,38,60,51,62,66);
-                }else if(hair==4){
-                    for(int i=0;i<3;i++){
-                        float x=54+w*(i+1)/4+i*3,y=101+i*22;
-                        E(hs,x,y,18,19,Outline);E(h,x+3,y-3,14,14);
-                        Stroke(hh,3,x+6,y-14,x+17,y-10,x+16,y,x+10,y+2);
-                    }
-                }else if(hair==6 || hair==5&&side>0){
-                    float length=hair==5?1.15f:1;
-                    E(hs,49,116,15,17,Outline);
-                    for(int i=0;i<4;i++){
-                        float x=49+(i%2==0?4:-2)+w*i*.45f,y=124+i*10*length;
-                        E(hs,x,y,12-i,10,Outline);E(h,x+2,y-2,9-i,6);E(hh,x+4,y-3,3,2);
-                    }
-                    float yy=124+33*length;
-                    Shape(h,49+w,yy-3,59+w,yy,58+w,yy+9,48+w,yy+17,51+w,yy+9,39+w,yy+8,49+w,yy-3);
-                    Bow(49+w,yy,.64f,side*12,d);
-                }
-            }
             void Skirt(Color color)
             {
                 var hem=g.Save();
@@ -206,6 +155,7 @@ namespace Luma
             }
             void Outfit()
             {
+                if(dress==8||dress==9){FestivalCoat();return;}
                 Color shirt=dress==0||dress==1||dress==6?Cream:d;
                 Shape(shirt,-21,151,-20,123,-20,121,-7,119,-4,124,4,124,7,119,
                     20,121,20,123,21,151,10,155,-10,155,-21,151);
@@ -213,7 +163,7 @@ namespace Luma
                     Skirt(d);
                     Poly(d,-21,126,0,142,21,126,14,120,0,126,-14,120);
                     Stroke(Cream,1.6f,-15,124,-4,133,4,133,15,124);
-                    Bow(0,140,.68f,0,Rose);
+                    Bow(0,139,.85f,0,Rose);
                 }else if(dress==1){
                     Both(i=>{
                         E(ds,12,158,15,13,Outline);E(d,12,157,14,10);
@@ -265,65 +215,11 @@ namespace Luma
                     E(Gold,-14,142,3,3,1.6f);
                 }
             }
-            void Fringe()
-            {
-                // Top cap and sided locks form a continuous hairline.
-                Shape(h,-57,92,-66,46,-25,28,1,30,37,29,67,54,56,98,
-                    49,94,42,91,38,76,23,84,-17,80,-40,75,-46,86,-51,93,-57,92);
-                Tint(hh,-52,64,-38,26,21,21,44,54,18,40,-14,42,-52,64);
-                Both(i=>{
-                    float drift=i*sway*1.8f;
-                    if(hair==2 || hair==1){
-                        Shape(h,36,60,53,63,58,92,54+drift,115,49,117,45,117,41+drift,116,44,100,45,83,36,60);
-                        Tint(hs,45,86,48,99,45,109,44,114,48,115,51,113,53,113,52,100,52,89,45,86);
-                        Line(hh,3,49,80,50,96);
-                    }else if(hair==4 || hair==6){
-                        Shape(h,40,59,63,70,62,98,50,103,44,106,43,116,56+drift,114,
-                            41,129,34,106,42,98,50,89,40,69,40,59);
-                        Stroke(hh,3,49,77,55,85,50,91,48,94);
-                    }else{
-                        Shape(h,34,58,57,65,60,98,44+drift,113,49,101,38,93,39,84,38,75,36,64,34,58);
-                        Tint(hs,43,80,51,91,47,96,46,107,57,89,46,75,43,80);
-                        Stroke(hh,3,46,70,49,73,50,79,50,84);
-                    }
-                });
-                if(hair==1 || hair==2 || hair==6){
-                    Shape(h,-40,57,-43,64,-42,72,-39,79,-34,81,-26,81,-22,80,
-                        -21,74,-19,68,-18,66,-18,71,-17,76,-17,80,
-                        -7,81,4,81,13,80,14,77,15,71,15,66,
-                        18,71,19,76,19,80,29,82,35,81,40,79,41,71,42,62,37,55);
-                    Tint(h,-43,51,-30,41,23,42,43,49,44,55,37,61,34,65,15,58,-27,62,-39,66);
-                    Stroke(hs,1.6f,-3,61,-4,68,-4,74,-3,77);
-                    Stroke(hs,1.6f,28,59,30,64,31,71,31,77);
-                }else if(hair==3||hair==7){
-                    Shape(h,-39,50,-45,60,-47,81,-46,90,-28,82,-9,75,0,59,
-                        7,73,19,77,35,79,32,77,29,71,29,69,36,79,43,82,47,83,46,71,46,58,32,49);
-                    Tint(h,-39,48,-21,35,28,35,39,50,39,56,10,54,0,57,-16,64,-28,62,-39,48);
-                    Stroke(hs,2,-3,52,-8,66,-22,68,-36,76);
-                    Stroke(hs,1.8f,6,53,12,67,17,68,25,73);
-                }else{
-                    Shape(h,-39,52,-43,63,-43,76,-35,84,-35,74,-26,71,-25,65,
-                        -23,76,-15,80,-6,82,-11,75,-11,72,-10,67,
-                        -5,77,7,82,21,79,15,76,10,67,10,63,15,77,32,82,42,80,
-                        35,74,44,59,33,50);
-                    Tint(h,-41,52,-20,36,24,39,36,49,42,57,29,63,19,65,2,54,-30,61,-41,60);
-                    Stroke(hs,1.9f,-20,58,-19,64,-17,68,-14,71);
-                    Stroke(hs,1.9f,0,53,0,64,5,71,12,74);
-                }
-                // Broken ribbon of reflected light follows the round of the head.
-                Stroke(hi,5.6f,-41,60,-35,55,-31,54,-27,53);
-                Stroke(hi,4.6f,-20,51,-18,50,-14,50,-11,50);
-                Stroke(hh,4,11,50,18,50,23,52,30,55);
-                E(hi,-45,66,2,2);
-                E(hi,35,59,2.4f,2);
-                if(hat==0 || hat==9 || hat==6){
-                    Stroke(Ink,6,0,34,-5,22,3,18,11+sway*2,21);
-                    Stroke(h,3.5f,0,34,-5,22,3,18,11+sway*2,21);
-                }
-            }
             void Hat()
             {
                 switch(hat){
+                    case 11:JellyHat();break;
+                    case 12:Antlers();break;
                     case 1:
                         Bow(-41,49,1.15f,-32,d);
                         Line(d,4,39,68,47,61);Line(Cream,3,43,72,50,66);break;

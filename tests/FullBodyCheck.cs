@@ -22,7 +22,7 @@ namespace Luma
             0xcb576c,0x666cbc,0x548fac,0xd79242,0x985fae,0x538ec7
         };
         static readonly int[] ChibiTint={
-            0xdf7290,0xc4824c,0xc75269,0xdb815c,0x7763b0,0x39a89c,0xe68f9c,0x549de0
+            0xdf7290,0xc4824c,0xc75269,0xdb815c,0x7763b0,0x39a89c,0xe68f9c,0x549de0,0x597ff2,0x2fbfa2
         };
         static readonly int[] Room = {1,0,3,6,2,4,3,4,7,5,6,7};
 
@@ -111,14 +111,14 @@ namespace Luma
         static void Portraits(bool chibi)
         {
             const int gap=12;
-            int count=chibi?Chibi.Names.Length:Legacy.Length;
-            using(var sheet=new Bitmap(4*(256+gap)+gap,(count/4)*(300+gap)+gap))
+            int count=chibi?Chibi.Names.Length:Legacy.Length,cols=chibi?5:4;
+            using(var sheet=new Bitmap(cols*(256+gap)+gap,(count/cols)*(300+gap)+gap))
             using(var g=Graphics.FromImage(sheet)){
                 g.SmoothingMode=SmoothingMode.AntiAlias;
                 g.Clear(Art.C(0xfffcf8));
                 for(int i=0;i<count;i++){
                     var state=g.Save();
-                    g.TranslateTransform(gap+i%4*(256+gap),gap+i/4*(300+gap));
+                    g.TranslateTransform(gap+i%cols*(256+gap),gap+i/cols*(300+gap));
                     DrawCard(g,i,chibi);
                     g.Restore(state);
                 }
@@ -346,14 +346,14 @@ namespace Luma
             var timer=Stopwatch.StartNew();
             CheckSaves();
             Directory.CreateDirectory("assets");
-            Require(Chibi.Names.Length==8,"chibi count");
+            Require(Chibi.Names.Length==10,"chibi count");
             Portraits(false);
             Portraits(true);
             RoomSheet();
             CheckPoses();
             CheckMotionChannels();
             CheckChibi();
-            Console.WriteLine("OK - 12 full-body portraits, 8 customizable chibis, legacy saves, 54/162/240 px, walking and 6 actions in {0} ms",timer.ElapsedMilliseconds);
+            Console.WriteLine("OK - 12 full-body portraits, 10 customizable chibis, legacy saves, 54/162/240 px, walking and 6 actions in {0} ms",timer.ElapsedMilliseconds);
         }
     }
 }

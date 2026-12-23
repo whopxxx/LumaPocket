@@ -53,7 +53,7 @@ namespace Luma
             }
             void CandyTwist()
             {
-                g.RotateTransform(17+flow*2);
+                g.RotateTransform(-15+flow*2);g.ScaleTransform(1.14f,1.14f);
                 Rod(Cream,3,0,-24,0,11);
                 for(int k=-12;k<10;k+=6)Line(d,1.3f,-1,k+2,1,k);
                 E(Pink,0,-25,14,14,Edge);
@@ -71,7 +71,7 @@ namespace Luma
             }
             void BerryFloat()
             {
-                g.RotateTransform(6+flow);
+                g.RotateTransform(6+flow);g.ScaleTransform(1.26f,1.26f);
                 Rod(Pink,2.7f,5,-12,8,-30);
                 Rod(Pink,2.7f,8,-30,15,-33);
                 V(White,Pink,-12,-14,-11,-12,-10,5,-9,8,-5,10,6,10,10,8,11,1,12,-10,13,-14);
@@ -90,7 +90,7 @@ namespace Luma
             }
             void SnowFan()
             {
-                g.RotateTransform(35+flow*2);
+                g.RotateTransform(6+flow*2);g.ScaleTransform(1.36f,1.26f);
                 V(Ice,d,-29,-17,-30,-21,-26,-25,-23,-25,-22,-29,-18,-31,-14,-31,
                     -12,-35,-7,-36,-5,-34,-1,-38,5,-37,7,-34,12,-35,15,-33,16,-30,
                     21,-30,24,-26,24,-23,28,-22,30,-18,29,-16,
@@ -131,7 +131,7 @@ namespace Luma
                 Line(PaleGold,1.6f,6,-17,15,-24);Line(PaleGold,1.5f,7,16,14,22);
                 Rod(ds,4,0,-10,0,10);
                 Gem(1,-12,5,Ice);Gem(1,12,4,Ice);
-                Rod(Gold,2,-12,-1,28,-1);
+                Rod(Gold,2,-23,-1,28,-1);
                 P(Cream,23,-7,38,-1,23,5,26,-1);
                 F(jade,26,-1,36,-1,25,2);
                 F(Ice,-14,-6,-6,-5,-2,-1,-11,-1);

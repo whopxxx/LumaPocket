@@ -1,4 +1,4 @@
-LumaPocket 3.3  |  Windows x64
+LumaPocket 3.4  |  Windows x64
 简体中文 · English below
 
 解压后双击 Luma.exe。程序使用系统 .NET Framework，界面和内置对话为中文。
@@ -14,8 +14,10 @@ LumaPocket 3.3  |  Windows x64
 程序无需安装，设置保存在 %LOCALAPPDATA%\LumaPanel\studio.json。
 升级前请从托盘退出并备份该文件。若更换程序路径，请重新开关一次登录启动。
 
+3.4 版新增潮汐泡芙、白露小龙。打开「形象 → Q 版 10」，在第三排选择。
+
 中文指南
-https://github.com/whopxxx/LumaPocket/blob/v3.3.0/docs/guide.zh-CN.md
+https://github.com/whopxxx/LumaPocket/blob/v3.4.0/docs/guide.zh-CN.md
 
 English
 
@@ -33,8 +35,10 @@ The temperature reading is from an NVIDIA GPU. Some metrics depend on hardware a
 Settings live in %LOCALAPPDATA%\LumaPanel\studio.json. Quit and back up that file before upgrading.
 If you move the executable, toggle sign-in startup off and on again to update its path.
 
+Find Tide Puff and Dew Dragon in row three of 形象 → Q 版 10.
+
 English guide
-https://github.com/whopxxx/LumaPocket/blob/v3.3.0/docs/guide.en.md
+https://github.com/whopxxx/LumaPocket/blob/v3.4.0/docs/guide.en.md
 
 Project & support
 https://github.com/whopxxx/LumaPocket

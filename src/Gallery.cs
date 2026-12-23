@@ -37,7 +37,7 @@ namespace Luma
             shelf=which;
             keys=shelf==5 ? config.Favorites.ToArray() : Enumerable.Range(100*shelf,Library.Count(shelf)).ToArray();
             if(shelf==0)keys=keys.Skip(24).Concat(keys.Take(24)).ToArray();
-            if(shelf==8)keys=keys.Skip(8).Concat(keys.Take(8)).ToArray();
+            if(shelf==8)keys=keys.Skip(Library.FirstPortrait).Concat(keys.Take(Library.FirstPortrait)).ToArray();
             page=Math.Min(Math.Max(0,number),Math.Max(0,(keys.Length-1)/9));
             ClearCovers();
             if(keys.Length==0){CancelPick();return;}
@@ -117,8 +117,12 @@ namespace Luma
                         if(key<300)Sprites.Draw(dc,n,184,6,1);
                         else if(key<700)Decals.Draw(dc,n,184,6,1);
                         else if(key<800)PixelCast.Draw(dc,n,184,6,1,-1,-1);
-                        else if(n<8)BuddyLook.PaintGirl(dc,184,6,0,Chibi.Preset(n));
-                        else {dc.TranslateTransform(-15,-15);Anime.Draw(dc,n-8,214,6,0,-1,-1,-1);}
+                        else{
+                            bool portrait;
+                            int source=Library.FigureSource(key,out portrait);
+                            if(portrait){dc.TranslateTransform(-15,-15);Anime.Draw(dc,source,214,6,0,-1,-1,-1);}
+                            else BuddyLook.PaintGirl(dc,184,6,0,Chibi.Preset(source));
+                        }
                     }else if(key<400){
                         using(var sky=new LinearGradientBrush(new Rectangle(0,0,320,240),C(0x111327),C(0x2e3357),90))dc.FillRectangle(sky,0,0,320,240);
                         Effects.Draw(dc,n,32,0xffc575,100);
@@ -198,9 +202,13 @@ namespace Luma
                 Button(876,502,258,36,"设为口袋伙伴",()=>{
                     int key=picked;
                     ShowBuddy();
-                    if(key>=700&&key<800)ChoosePixel(key%100);
-                    else if(key>=808)ChooseAnime(key-808);
-                    else ChooseLook(key%100,key>=800);
+                    if(key>=800){
+                        bool portrait;
+                        int source=Library.FigureSource(key,out portrait);
+                        if(portrait)ChooseAnime(source);
+                        else ChooseLook(source,true);
+                    }else if(key>=700)ChoosePixel(key%100);
+                    else ChooseLook(key%100,false);
                 },"game");
             else TextAt(picked<100?"新建场景可保留现在的设计。":"应用后可用 Ctrl+Z 撤销。",876,509,13,Soft);
             Button(876,552,258,41,Previewing?"结束试播  "+Math.Max(1,Math.Ceiling((previewUntil-DateTime.UtcNow).TotalSeconds))+"s":"副屏试播 8 秒",PreviewPick,Previewing?"pause":"play");

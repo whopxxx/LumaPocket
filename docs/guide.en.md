@@ -2,13 +2,13 @@
 
 [English overview](../README.en.md) · [中文指南](guide.zh-CN.md) · [Download for Windows x64](https://github.com/whopxxx/LumaPocket/releases/latest)
 
-The app appears as **Luma** in Windows. This guide covers **Luma 3.3**. The interface and built-in dialogue are in Simplified Chinese. Look for the Chinese labels in bold when following the steps below.
+The app appears as **Luma** in Windows. This guide covers **Luma 3.4**. The interface and built-in dialogue are in Simplified Chinese. Look for the Chinese labels in bold when following the steps below.
 
 [Quick start](#quick-start) · [USB compatibility](#usb-compatibility) · [Studio](#studio) · [Library](#library) · [Pocket Buddy](#pocket-buddy) · [Games](#games) · [Backups and privacy](#backups-and-privacy) · [Troubleshooting](#troubleshooting) · [Build and tests](#build-and-tests)
 
 ## Quick start
 
-1. Extract `LumaPocket-v3.3.0-win-x64.zip` to a folder you plan to keep. Double-click `Luma.exe`. Luma uses Windows Forms, GDI+ and the system .NET Framework. You can edit, play and use a desktop companion without a panel or an internet connection.
+1. Extract `LumaPocket-v3.4.0-win-x64.zip` to a folder you plan to keep. Double-click `Luma.exe`. Luma uses Windows Forms, GDI+ and the system .NET Framework. You can edit, play and use a desktop companion without a panel or an internet connection.
 2. Choose **工作台** (Studio). Select one of the six starter scenes under **我的场景** (My scenes). Drag the clock in the preview. Select **图层** (Layers) to change a reading or its color. Changes save automatically.
 3. To use a compatible panel, quit Coolleo Center Lite from its notification area icon. Click **开始投屏** (Start output) at the upper right. Check for **投屏中** (Sending) and verify the picture on the panel.
 4. Closing the window normally keeps Luma running in the notification area. Left-click the flower icon to restore the window. Right-click for scene, output and companion controls. Choose **退出** (Quit) before replacing the executable or switching back to Coolleo Center Lite.
@@ -81,11 +81,11 @@ In **素材库** (Library), use the wheel or left/right arrows to change pages. 
 | **精选场景** · 42 | Start from a complete editable layout. The first 18 include comic panels, newsprint, a turntable, a watch and an aircraft display. |
 | **插画壁纸** · 38 | Swap just the background. Choose from 12 landscapes, 18 postcards and eight rooms. |
 | **像素贴纸** · 16 and **插画贴纸** · 36 | Stack independent decorations. Pixel moods include automatic, happy, sleepy and energetic. |
-| **像素角色** · 12 and **动漫角色** · 20 | Add a separate character layer or choose **设为口袋伙伴** (Set as Pocket Buddy). |
+| **像素角色** · 12 and **动漫角色** · 22 | Add a separate character layer or choose **设为口袋伙伴** (Set as Pocket Buddy). |
 | **动态特效** · 10 | Add weather, sparkles, bubbles and other effects. **无特效** switches them off. |
 | **主题配色** · 12 | Change accent and text colors. Solid backgrounds also take the palette's base color. |
 
-These make 187 entries including the off switch. **新建为独立场景** creates a separate scene. **应用到当前场景** applies the selection in place. To experiment, try **灵感盲盒** (Surprise mix) and **再来一次** (Roll again). Undo an applied change with Ctrl + Z before switching scenes.
+These make 189 entries including the off switch. **新建为独立场景** creates a separate scene. **应用到当前场景** applies the selection in place. To experiment, try **灵感盲盒** (Surprise mix) and **再来一次** (Roll again). Undo an applied change with Ctrl + Z before switching scenes.
 
 [Library layout](../assets/gallery.png) · [18 featured layouts](../assets/showcase.png) · [Illustrated stickers](../assets/decals.png)
 
@@ -95,12 +95,14 @@ Open **游乐场 → 口袋伙伴**. Use the PC to interact. If output is enable
 
 ### Choose a look and room
 
-In **形象** (Appearance), use the pencil to rename your buddy. **换装** opens the wardrobe. **随机搭配** keeps the selected character and picks a coordinated look. There are 192 combinations for the chibi cast and 96 for the full-body cast. Manual controls let you mix parts freely. **重置** or **还原** restores the original design.
+**New in 3.4**　Find **潮汐泡芙** (Tide Puff) and **白露小龙** (Dew Dragon) in row three of **形象 → Q 版 10**. Mix their hats, hairstyles and clothes with other chibi outfits. The tail is part of **玉兰云衫** (Magnolia coat). Upgrading preserves your previous selections, wardrobe slots and library favorites.
+
+In **形象** (Appearance), use the pencil to rename your buddy. **换装** opens the wardrobe. **随机搭配** keeps the selected character and picks a coordinated look. There are 240 combinations for the chibi cast and 96 for the full-body cast. Manual controls let you mix parts freely. **重置** or **还原** restores the original design.
 
 | Picker | Customization |
 | --- | --- |
 | **全身 12** · Full-body | Six faces, 12 hair colors, 12 clothing colors and a character-specific prop toggle |
-| **Q 版 8** · Chibi | Eight faces, eight hairstyles, eight outfits, 11 headwear choices including none and 12 colors each for hair and clothes |
+| **Q 版 10** · Chibi | Ten faces, ten hairstyles, ten outfits, 13 headwear choices including none and 12 colors each for hair and clothes |
 | **像素 12** · Pixel characters | Hair and clothing colors |
 | **萌物 16** · Pixel creatures | Pick one of the 16 little mascots |
 | **自己画一个** · Draw your own | Transparent 16 × 16 canvas with 15 colors |

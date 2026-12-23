@@ -51,9 +51,9 @@ namespace Luma
         }
         // Sample the actual pose and figure renderers with matching clocks.
         public static void Duet(){
-            var peach=new BuddyLook();
+            var tide=new BuddyLook();
             var snow=new BuddyLook();
-            peach.Dress(3);snow.DressAnime(3);
+            tide.Dress(8);snow.Dress(9);
             using(var a=new Arcade())
             using(var indexed=new Bitmap(320,240,PixelFormat.Format8bppIndexed))
             using(var file=new BinaryWriter(File.Create("assets/duet.gif"))){
@@ -61,7 +61,7 @@ namespace Luma
                     using(var g=Graphics.FromImage(a.Screen.Image)){
                         g.SmoothingMode=SmoothingMode.AntiAlias;
                         g.Clear(Art.C(0xfffbf7));
-                        SamplePartner(g,peach,i,1);
+                        SamplePartner(g,tide,i,1);
                         SamplePartner(g,snow,i,-1);
                     }
                     Reduce(a.Screen.Image,indexed,i==0);Append(file,indexed,i==0,10);
@@ -74,10 +74,10 @@ namespace Luma
         }
         static void SamplePartner(Graphics g,BuddyLook look,int index,int sign){
             bool left=sign>0;
-            int n=left?176:190,mid=left?82:238,tint=left?0xeea68a:0x7398d9;
+            int n=170,mid=left?82:238,tint=left?0x759aec:0x35bda2;
             float phase=(index%30)/30f;
             int scene=index/30;
-            float cx=mid+sign*13;
+            float cx=mid+sign*5;
             BuddyPose pose;
             if(scene==0||scene==3){
                 pose=BuddyPose.At(look,0,0);
@@ -86,7 +86,7 @@ namespace Luma
                 pose.Pace=(float)Math.Sin(phase*Math.PI);
                 pose.Direction=scene==0?sign:-sign;
                 pose.Stride=pose.Pace*(float)Math.Sin(t*Math.PI*2)*pose.Direction;
-                cx=mid-13*pose.Direction*(float)Math.Cos(phase*Math.PI);
+                cx=mid-5*pose.Direction*(float)Math.Cos(phase*Math.PI);
             }else{
                 int action=scene==1?(left?1:2):3;
                 pose=BuddyPose.At(look,0,0,action,phase);

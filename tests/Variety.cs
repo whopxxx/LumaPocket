@@ -13,7 +13,18 @@ namespace Luma
     {
         void CheckVariety(Action<string> shot,Action<int,int> click)
         {
-            Require(Library.Count(0)==42 && Library.Count(8)==20,"v3.1 shelves");
+            Require(Library.Count(0)==42 && Library.Count(8)==22,"v3.4 shelves");
+            // Favorites use stable keys, independent of the order on screen.
+            for(int n=0;n<22;n++){
+                int key=800+n;
+                bool full=n>=8&&n<20;
+                int id=n<8?n:n<20?n-8:n-12;
+                var demo=Library.Apply(new Scene(),key);
+                var layer=demo.Layers.Last();
+                Require(layer.Kind==(full?"anime":"chibi")&&layer.Source==id&&
+                    Library.Title(key)==(full?Anime.Names[id]:Chibi.Names[id]),"saved figure key "+key);
+                if(!full)Require(Chibi.Preset(id).SequenceEqual(layer.Outfit),"saved outfit "+key);
+            }
             var stable=new JavaScriptSerializer();
             var original=stable.Serialize(config);
             var before=Book.Look;

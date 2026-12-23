@@ -43,7 +43,7 @@ namespace Luma
         public Studio(Settings state,EventWaitHandle wake,bool capture)
         {
             config=state;activate=wake;snapshot=capture;
-            Text="Luma 3.3  ·  副屏工作室";
+            Text="Luma 3.4  ·  副屏工作室";
             FormBorderStyle=FormBorderStyle.None;
             AutoScaleMode=AutoScaleMode.None;
             StartPosition=FormStartPosition.CenterScreen;

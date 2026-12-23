@@ -41,6 +41,17 @@ namespace Luma
             }
         }
         public static bool Valid(int key){return key>=0 && key%100<Count(key/100);}
+        // Favorites store these keys. Keep 800–807 and 808–819 at their
+        // original indices and append new chibis after the twelve portraits.
+        internal const int FirstPortrait=8;
+        const int AfterPortraits=20;
+        internal static int FigureSource(int key,out bool portrait)
+        {
+            int n=key%100;
+            portrait=n>=FirstPortrait && n<AfterPortraits;
+            if(portrait)return n-FirstPortrait;
+            return n<FirstPortrait?n:n-(AfterPortraits-FirstPortrait);
+        }
         public static string Title(int key)
         {
             int n=key%100;
@@ -51,7 +62,10 @@ namespace Luma
                 case 3:return Effects.Names[n];
                 case 6:return Decals.Names[n];
                 case 7:return PixelCast.Names[n];
-                case 8:return n<8?Chibi.Names[n]:Anime.Names[n-8];
+                case 8:
+                    bool portrait;
+                    int source=FigureSource(key,out portrait);
+                    return portrait?Anime.Names[source]:Chibi.Names[source];
                 default:return Palettes[n];
             }
         }
@@ -126,8 +140,12 @@ namespace Luma
                     if(key<300)s.Add("sprite",122,82,76,-1,n);
                     else if(key<700)s.Add("decal",119,79,82,-1,n);
                     else if(key<800)s.Add("pixel",106,66,108,-1,n);
-                    else if(n>=8)s.Add("anime",96,56,128,-1,n-8);
-                    else s.Add("chibi",106,66,108,-1,n).Outfit=(int[])Chibi.Preset(n).Clone();
+                    else{
+                        bool portrait;
+                        int source=FigureSource(key,out portrait);
+                        if(portrait)s.Add("anime",96,56,128,-1,source);
+                        else s.Add("chibi",106,66,108,-1,source).Outfit=(int[])Chibi.Preset(source).Clone();
+                    }
                     break;
                 case 3:s.Effect=n;s.Strength=65;break;
                 case 4:Tint(s,n);break;

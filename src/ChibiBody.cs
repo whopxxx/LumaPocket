@@ -10,38 +10,39 @@ namespace Luma
             // The hip line stays above both feet. The neck follows the spine
             // and the head can turn without rotating the whole silhouette.
             float lean,neck,hip,dy;
-            static readonly float[] Stance={-3,3,-2,1,-4,3,2,-3};
-            static readonly int[] Heel={1,0,0,-1,0,-1,1,0};
+            static readonly float[] Stance={-3,3,-2,1,-4,3,2,-3,-4,3};
+            static readonly int[] Heel={1,0,0,-1,0,-1,1,0,1,0};
             public void Paint(){
                 lean=Stance[dress]+move.Lean*.76f+sway*.75f;
                 hip=move.Shift*.7f;
                 dy=move.Bob*.74f;
                 neck=hip+lean*.55f;
                 var s=g.Save();
-                HeadTilt();Both(BackHair);g.Restore(s);
+                HeadTilt();head.HairLayer(move,false);g.Restore(s);
+                if(dress==9)CloudTail();
                 Both(Leg);
 
                 s=g.Save();
                 g.TranslateTransform(hip,150+dy);
                 g.RotateTransform(lean);
-                g.ScaleTransform(.96f,1.035f);
+                g.ScaleTransform(1.09f,1.035f);
                 g.TranslateTransform(0,-152);
                 Shape(Peach,-5,110,-4,118,-6,121,-9,124,-6,131,6,131,9,124,6,121,4,118,5,110);
                 Outfit();
                 Both(side=>Arm(side,false));
                 g.Restore(s);
-                s=g.Save();HeadTilt();Face();Fringe();Hat();g.Restore(s);
+                s=g.Save();HeadTilt();head.HairLayer(move,true);g.TranslateTransform(0,hat==2?4:hat==5||hat==7?-3:-16);g.ScaleTransform(1.32f,hat==2||hat==5||hat==7?1.17f:1.29f);Hat();g.Restore(s);
                 s=g.Save();
                 g.TranslateTransform(hip,150+dy);g.RotateTransform(lean);
-                g.ScaleTransform(.96f,1.035f);g.TranslateTransform(0,-152);
+                g.ScaleTransform(1.09f,1.035f);g.TranslateTransform(0,-152);
                 Both(side=>Arm(side,true));g.Restore(s);
                 Effects();
             }
             void HeadTilt(){
-                g.TranslateTransform(neck+move.Turn*.4f,115+dy+breathe*.42f);
-                g.RotateTransform(tilt+lean*.36f);
-                g.ScaleTransform(.826f,.865f);
-                g.TranslateTransform(0,-129);
+                g.TranslateTransform(neck+move.Turn*.4f,120+dy+breathe*.42f);
+                g.RotateTransform((tilt+lean*.36f)*.77f);
+                g.ScaleTransform(.78f,.78f);
+                g.TranslateTransform(0,-145);
             }
             void Leg(int side){
                 float dx,up,pitch;
@@ -86,11 +87,13 @@ namespace Luma
                 }else if(dress==4||dress==2){
                     x=right?11:36;y=right?141:148;u=right?30:32;v=143;
                 }else if(dress==5){x=22;y=right?134:141;u=34;v=148;}
+                if(dress==8){x=right?22:41;y=right?130:121;u=32;v=142;}
+                if(dress==9){x=right?12:10;y=right?134:139;u=34;v=148;}
                 float beat=side*move.Beat;
                 float wave=right?move.Hello:0;
                 float reach=move.Chase*(.54f+.46f*side*move.Stretch);
                 float rest=move.Rest;
-                float chuckle=(mood==1&&action==0&&right)?.8f:0;
+                float chuckle=(mood==1&&move.Action==0&&right)?.8f:0;
                 x=Gesture.To(x,31-side*move.Reach*9,move.Walk);
                 y=Gesture.To(y,155-side*move.Reach*6,move.Walk);
                 x=Gesture.To(x,39,move.Dance);y=Gesture.To(y,131,move.Dance)+beat*14;
@@ -115,20 +118,20 @@ namespace Luma
                             for(int k=-1;k<=1;k++)Line(Ink,4.7f,k*2,0,k*3.4f,Math.Abs(k)-7);
                             for(int k=-1;k<=1;k++)Line(Skin,2.4f,k*2,0,k*3.4f,Math.Abs(k)-7);
                         }
-                        E(Skin,0,0,5.6f,5.6f,1.9f);
+                        E(Skin,0,0,6.5f,6.3f,1.65f);
                         E(Skin,-3.8f,-1,2.4f,2.7f);
                         Stroke(Peach,1.1f,0,3,2,4,4,2,4,1);
                     }
                 }else{
                     Color sleeve=dress==0||dress==1||dress==6?Cream:d;
                     Color trim=dress==7?Ice:dress==3||dress==4?Gold:sleeve==d?dh:d;
-                    float width=dress==5||dress==2?15:12;
+                    float width=dress>=8?20:dress==5||dress==2?18:15;
                     Line(Ink,width+4,18,131,u,v);Line(Ink,width+3,u,v,x,y);
                     Line(Mix(sleeve,ds,.18f),width,18,131,u,v);Line(sleeve,width-1,u,v,x,y);
                     Stroke(Mix(sleeve,White,.5f),2.2f,20,128,23,128,u+3,v-5,u+2,v-2);
                     g.TranslateTransform(x,y);
                     g.RotateTransform((float)(Math.Atan2(y-v,x-u)*180/Math.PI)-90);
-                    if(dress==2||dress==4){
+                    if(dress==2||dress==4||dress>=8){
                         Shape(sleeve,-6,-14,-7,-9,-9,-6,-11,-1,-2,2,8,1,11,-3,7,-8,6,-13,6,-14);
                         Stroke(trim,1.9f,-9,-4,-5,-2,6,-3,10,-6);
                         if(dress==2)Flower(1,-10,3.9f,Cream);

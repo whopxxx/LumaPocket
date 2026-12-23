@@ -165,18 +165,22 @@ namespace Luma
                 switch(id)
                 {
                     case 0:
-                        Bell(43,71,d,ds,Gold,true);
-                        for(int i=-2;i<=2;i++) Glint(i*13,56-i*i*.45f,i==0?5:3.6f,i==0?Gold:White);
+                        Bell(45,83,d,ds,White,false);
+                        Arc(dl,2,-42,75,-22,85,21,85,42,75);
+                        Pair(side=>Glint(24,63,3.6f,Cream));
                         break;
                     case 1:
-                        Bell(47,76,dl,d,White,true);
+                        Bell(49,86,dl,d,White,true);
                         for(int i=-3;i<=3;i++)
-                            E(Lace,i*11,63-i*i*.7f,8,6,1.4f);
-                        Bell(39,63,White,dl,Cream,false);
-                        Pair(side=>Glint(22,55,4,White));
+                            E(Lace,i*11,73-i*i*.7f,8,6,1.4f);
+                        Bell(39,73,White,dl,Cream,false);
+                        Pair(side=>Glint(22,59,4,White));
+                        E(Ruby,0,59,6,8,1);
+                        F(C(0x43976a),-6,49,0,52,6,49,3,55,-3,55);
+                        E(Cream,-2,58,1,1);
                         break;
                     case 2:
-                        Pleats(41,69,d,Cream);
+                        Bell(46,84,d,ds,Cream,true);
                         V(Cream,Lace,-14,40,-27,65,-13,67,0,66,14,67,23,62,14,40);
                         for(int i=-2;i<=2;i++)
                             E(Cream,i*6,65-i*i*.9f,3.9f,2.7f);
@@ -185,7 +189,7 @@ namespace Luma
                         E(Cream,-2,55,1,1);
                         break;
                     case 3:
-                        Bell(35,84,White,dl,White,false);
+                        Bell(45,97,White,dl,White,false);
                         Pair(side=>{
                             V(d,ds,2,39,23,48,14,71,38,88,35,55,23,47,18,38);
                             Arc(Ice,2.1f,9,44,20,60,17,68,34,82);
@@ -195,17 +199,17 @@ namespace Luma
                         Glint(0,76,5,Ice);
                         break;
                     case 4:
-                        Pleats(33,66,Velvet,Gold);
+                        Pleats(35,74,Lace,Gold);
                         P(d,-20,41,-36,64,-18,59,-21,70,7,55,20,40);
                         Line(PaleGold,2.1f,-17,65,12,47);
                         P(dl,8,44,33,67,32,58,43,64,18,40);
                         Line(ds,1.7f,20,48,30,60);
                         break;
                     case 5:
-                        Bell(48,84,d,Velvet,Gold,true);
+                        Bell(54,99,d,Velvet,Gold,true);
                         for(int i=0;i<4;i++)
                         {
-                            float y=58+6*i,w=9+4*i;
+                            float y=62+9*i,w=11+4*i;
                             V(Cream,dl,-w+3,y-7,-w+1,y-4,-w,y-2,-w,y,
                               -w*.6f,y+5,w*.6f,y+5,w,y,w,y-2,w-1,y-4,w-3,y-7);
                         }
@@ -216,13 +220,13 @@ namespace Luma
                         });
                         break;
                     case 6:
-                        Pleats(42,72,d,PaleGold);
-                        P(ds,-18,40,-42,61,-30,72,-11,52);
-                        P(Cream,7,42,30,67,41,61,18,39);
-                        Blossom(24,55,5,Pink);Blossom(32,61,4,Ruby);
+                        Pleats(43,82,Velvet,PaleGold);
+                        P(d,-18,40,-45,73,-28,80,-6,52);
+                        P(d,7,42,28,80,45,73,18,39);
+                        Blossom(-21,60,6,Pink);Blossom(-33,69,4,Cream);Blossom(29,67,5,Pink);
                         break;
                     case 7:
-                        Bell(40,74,d,ds,dl,true);
+                        Bell(40,82,d,ds,dl,true);
                         V(ds,Velvet,-17,41,-28,59,14,69,44,83,34,56,24,47,17,40);
                         Arc(Gold,2.4f,-14,47,-8,60,19,66,39,78);
                         E(PaleGold,15,55,7,7);
@@ -239,7 +243,7 @@ namespace Luma
                         Line(Gold,2.4f,0,42,0,72);Gem(0,74,5,d);
                         break;
                     case 9:
-                        Bell(37,72,dl,d,Gold,true);
+                        Bell(44,84,dl,d,Gold,true);
                         Pair(side=>{
                             V(Cream,Lace,10,50,13,51,20,48,24,48,29,62,15,68,10,50);
                             Blossom(18,55,5,Gold);
@@ -247,10 +251,10 @@ namespace Luma
                         Line(Cream,2,0,44,0,65);
                         break;
                     case 10:
-                        Bell(41,84,White,Lace,ds,false);
+                        Bell(49,89,White,Lace,ds,false);
                         for(int j=-5;j<=5;j++)
                         {
-                            float x=j*6,y=76-j*j*.22f;
+                            float x=j*7,y=84-j*j*.25f;
                             Line(Ink,1.3f,x*.62f,56,x,y);
                             if(j%3!=0)Line(Night,3.6f,x*.63f,59,x*.86f,y-5);
                         }
@@ -261,7 +265,7 @@ namespace Luma
                         F(PaleGold,-14,46,-7,48,-9,52,-14,49);
                         break;
                     case 11:
-                        Pleats(35,70,Cream,d);
+                        Pleats(42,81,Cream,d);
                         Pair(side=>{
                             P(ds,2,39,25,61,33,55,17,36);
                             Line(Gold,2.3f,7,43,25,58);
@@ -279,10 +283,14 @@ namespace Luma
                             P(Lace,5,3,22,9,17,21,0,15);
                             Line(ds,2,3,13,16,18);
                         });
-                        Ribbon(0,17,.51f,0,Ruby);
-                        E(Gold,0,23,5,5,1.5f);
-                        Line(Ink,1.4f,-2,23,2,23); Line(Ink,1.4f,0,23,0,27);
-                        Sash(Velvet,Gold);Star(0,39,6);
+                        Sash(Velvet,dl);
+                        Ribbon(0,25,.74f,0,Mix(d,C(0xb15be7),54));
+                        // Oversized gold jingle bell at the sailor collar.
+                        E(Gold,0,28,9,13,Edge);
+                        E(PaleGold,-1,25,7.5f,9);
+                        E(Gold,0,30,7,8);
+                        Arc(White,2.7f,-6,24,-6,20,0,17,4,22);
+                        E(Ink,0,27,3,3.4f); Line(Ink,2.6f,0,27,0,40);
                         break;
                     case 1:
                         Pair(side=>{
@@ -300,7 +308,7 @@ namespace Luma
                             P(d,8,2,22,8,20,16,1,22);
                             Line(White,2,3,18,18,13);
                         });
-                        Ribbon(0,18,.54f,0,d);
+                        Ribbon(0,17,.69f,0,d);
                         Sash(ds,Gold);
                         E(Gold,0,40,5,4,2);
                         Blossom(13,40,6,Pink);
@@ -400,7 +408,7 @@ namespace Luma
                             E(Gold,8,25,2.1f,2.1f,1);
                             E(Gold,8,31,2.1f,2.1f,1);
                         });
-                        P(Ruby,-5,10,0,7,5,10,2,15,5,22,0,26,-5,22,-2,15);
+                        Ribbon(0,21,.65f,0,ds);
                         Sash(Velvet,PaleGold);
                         P(Gold,-6,36,6,36,6,43,-6,43);
                         F(Velvet,-2,38,3,38,3,41,-2,41);

@@ -48,16 +48,16 @@ namespace Luma
         }
         void Cast()
         {
-            Segment(140,new[]{"全身 12","Q 版 8","像素 12","萌物 16"},(castPage+1)%4,i=>{castPage=(i+3)%4;Invalidate();});
+            Segment(140,new[]{"全身 12","Q 版 10","像素 12","萌物 16"},(castPage+1)%4,i=>{castPage=(i+3)%4;Invalidate();});
             var names=castPage==0?Chibi.Names:castPage==1?PixelCast.Names:castPage==3?Anime.Names:Sprites.Names;
-            int cols=castPage==0?3:4,width=castPage==0?89:66,height=castPage==2?78:104;
+            int cols=4,width=66,height=castPage==2?78:104;
             int current=Look.Sketch!=null?-1:castPage==0?Look.Girl:castPage==1?Look.Pixel:castPage==3?Look.Portrait:Look.Girl<0&&Look.Portrait<0&&Look.Pixel<0?Look.Pet:-1;
             for(int i=0;i<names.Length;i++){
                 int k=i,x=876+(i%cols)*width,y=195+(i/cols)*height;
                 bool over=Area(x,y,width-7,height-7,()=>{if(castPage==3)ChooseAnime(k);else if(castPage==1)ChoosePixel(k);else ChooseLook(k,castPage==0);},names[k]);
                 int color=castPage==0||castPage==3?Pink:castPage==1?0xb4bfff:Lime;
                 Box(x,y,width-7,height-7,9,over?Hover:castPage==3?0x352e42:castPage==0?0x332d38:castPage==1?0x2b3043:Card,i==current?color:-1);
-                int size=castPage==0?72:castPage==3?76:castPage==1?56:46;
+                int size=castPage==0||castPage==3?64:castPage==1?56:46;
                 var state=g.Save();g.TranslateTransform(x+(width-7-size)/2,y+(height-25-size)/2);
                 if(castPage==0)BuddyLook.PaintGirl(g,size,6,over?1:0,Chibi.Preset(i));
                 else if(castPage==1)PixelCast.Draw(g,i,size,3,over?1:0,-1,-1);
@@ -67,10 +67,10 @@ namespace Luma
                 TextAt(names[i],x+1,y+height-21,names[i].Length>4?10:11,i==current?color:Light,false,width-9,1);
             }
             if(castPage==0){
-                bool hot=Area(1054,403,82,97,EditSketch);
-                Box(1054,403,82,97,9,hot?Hover:Card,Look.Sketch!=null?Lime:Edge);
-                Glyph("pen",1095,440,Lime,23);
-                TextAt("手绘精灵",1054,478,12,Lime,true,82,1);
+                bool hot=Area(1008,403,125,97,EditSketch);
+                Box(1008,403,125,97,9,hot?Hover:Card,Look.Sketch!=null?Lime:Edge);
+                Glyph("pen",1070,440,Lime,23);
+                TextAt("手绘精灵",1008,478,12,Lime,true,125,1);
             }
             Button(876,518,125,38,Look.Sketch!=null?"继续画":"自己画一个",EditSketch,"pen");
             Button(1009,518,125,38,Look.Portrait>=0?"造型与道具":Look.Pixel>=0?"换色":"换装搭配",()=>ShowBuddyTab(1),"spark",true);

@@ -96,7 +96,11 @@ namespace Luma
             {new Look(6,6,7,6,Theme.Sundae),new Look(4,6,7,0,Theme.Petal),new Look(1,6,7,3,Theme.Meadow),
              new Look(2,6,7,4,Theme.Midnight),new Look(5,6,7,2,Theme.Orchid),new Look(6,6,10,2,Theme.Lacquer)},
             {new Look(1,7,8,6,Theme.Sea),new Look(0,7,8,0,Theme.Lilac),new Look(7,5,8,5,Theme.Sundae),
-             new Look(7,7,8,7,Theme.Crystal),new Look(2,7,8,4,Theme.Midnight),new Look(5,7,8,2,Theme.Orchid)}
+             new Look(7,7,8,7,Theme.Crystal),new Look(2,7,8,4,Theme.Midnight),new Look(5,7,8,2,Theme.Orchid)},
+            {new Look(8,8,11,8,Theme.Sea),new Look(8,5,11,3,Theme.Sundae),new Look(8,0,9,8,Theme.Petal),
+             new Look(2,8,11,6,Theme.Crystal),new Look(0,8,11,0,Theme.Lilac),new Look(8,4,10,4,Theme.Midnight)},
+            {new Look(9,9,12,9,Theme.Meadow),new Look(9,2,12,6,Theme.Petal),new Look(5,9,12,2,Theme.Lacquer),
+             new Look(9,4,3,9,Theme.Orchid),new Look(9,9,10,0,Theme.Sundae),new Look(4,9,12,4,Theme.Crystal)}
         };
 
         static Palette Pick(Palette[,] rows,int row,int hair,int clothes,Random dice)

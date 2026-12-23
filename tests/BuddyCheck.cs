@@ -42,7 +42,7 @@ namespace Luma
                 Action<string> shot=file=>{dc.ResetTransform();PaintStudio(dc);if(file!=null)b.Save("assets/"+file+".png",ImageFormat.Png);};
                 Action<int,int> click=(x,y)=>{shot(null);var a=Target(new Point(x,y));Require(a!=null,"buddy hit "+x+","+y);a.Click();};
                 CheckVariety(shot,click);
-                ShowBuddy();click(968,160);click(1089,350);Require(Look.Girl==5,"choose chibi");
+                ShowBuddy();click(968,160);click(904,449);Require(Look.Girl==8 && Look.Valid(),"choose jelly");click(974,449);Require(Look.Girl==9 && Look.Valid(),"choose dragon");click(976,350);Require(Look.Girl==5,"choose chibi");
                 Look.Room=4;Look.Sidekick=0;
                 click(937,91);Require(buddyTab==1,"dress up");
                 click(1113,679);Require(Look.Valid() && Look.Girl==5 && Look.Room==4 && Look.Sidekick==0,"chibi coordinated shuffle");
@@ -169,19 +169,19 @@ namespace Luma
 
         void MakeCollection()
         {
-            using(var sheet=new Bitmap(1024,972))
+            using(var sheet=new Bitmap(1280,810))
             using(var dc=Graphics.FromImage(sheet)){
                 dc.SmoothingMode=SmoothingMode.AntiAlias;
                 dc.Clear(Art.C(0x1a1a21));
-                for(int i=0;i<48;i++){
-                    int x=(i%8)*128,y=(i/8)*162;
+                for(int i=0;i<50;i++){
+                    int x=(i%10)*128,y=(i/10)*162;
                     var look=new BuddyLook();
-                    if(i<8)look.Dress(i);
-                    else if(i<20)look.DressAnime(i-8);
-                    else if(i<32)look.DressPixel(i-20);
-                    else look.Pet=i-32;
+                    if(i<10)look.Dress(i);
+                    else if(i<22)look.DressAnime(i-10);
+                    else if(i<34)look.DressPixel(i-22);
+                    else look.Pet=i-34;
                     using(var card=Round(x+5,y+5,118,152,14))
-                    using(var fill=new SolidBrush(Art.C(i<8?0x382c3d:i<20?0x403148:i<32?0x29324a:0x29363b)))dc.FillPath(fill,card);
+                    using(var fill=new SolidBrush(Art.C(i<10?0x382c3d:i<22?0x403148:i<34?0x29324a:0x29363b)))dc.FillPath(fill,card);
                     var st=dc.Save();dc.TranslateTransform(x+9,y+11);
                     Arcade.DrawLook(dc,look,110,6,0);dc.Restore(st);
                     Renderer.Label(dc,look.Title(),x+6,y+126,116,16,Art.C(0xfff9ee),"Microsoft YaHei UI",true);

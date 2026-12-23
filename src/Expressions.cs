@@ -8,101 +8,153 @@ namespace Luma
     {
         sealed partial class Portrait
         {
-            // Remaining face controls share the original six stable preset IDs.
-            float Chin { get { return face==0?164:face==1?163:face==2?166:face==3?169:face==4?168:167; } }
+            // The two wardrobes share a 256-unit face rig. All anchors move with the
+            // cheek plane, including blush, eye highlights, glasses and beauty marks.
+            static readonly float[] Span={30,31,29,31,32,29, 30,31,30,32,30,29,31,30,29,31};
+            static readonly float[] Aperture={1,.73f,.96f,.76f,.78f,.7f, 1.03f,.87f,.71f,.82f,.6f,.9f,1.03f,.76f,1.06f,.77f};
+            static readonly float[] Angle={-2,7,2,-3,-6,-11, 3,5,-12,0,-1,-9,9,-9,4,-7};
+            static readonly float[] Width={70,71,68,67,67,69, 70,71,66,73,67,70,71,67,72,69};
+            static readonly float[] Jaw={37,43,36,30,29,40, 38,39,26,48,33,39,42,31,44,34};
+            static readonly float[] Opening={.87f,.71f,1,.91f,.97f,.85f,.75f,.62f,.68f,1,1,1};
+            // Signature poses can pose for a portrait, then naturally break eye contact.
+            bool Posing { get{return signature && mood==0 && action==0 && expressionFrame<24;} }
+            bool Grinning { get{return Posing&&(id==2||id==9)||mood==1&&(id==2||id==9||id==15);} }
+            float Chin { get{return 145;} }
             void Face()
             {
-                float c=Chin,w=face==0?56:face==1?55:face==5?55:54;
-                float turn=Facing*(adult?4.8f:3.6f)+gaze*.4f+move.Turn*.73f;
-                float curve=face==0?20:face==1?18:face==2?15:face==3?12:face==4?14:16;
-                float jaw=face==0?145:face==1?144:face==2?142:face==3?139:142;
-                var warm=Mix(skin,White,28);
+                float w=Width[face],chin=Chin,r=Jaw[face];
+                float turn=(id%2==0?-2.4f:2.4f)+gaze*.6f+move.Turn*.86f;
+                float y=face==9?110:face==3||face==8?105:106;
+                float cheek=face==9||signature&&id==6?141:face==8||face==4?126:133;
+                Color milk=Mix(skin,White,46);
                 Pair(side=>{
-                    E(warm,w-1,118,7.5f,9.4f,1.8f);E(Mix(shadow,skin,25),w,118,4.3f,5.6f);
+                    E(skin,w-3,108,10.6f,11.6f,1.35f);
+                    Arc(shadow,2,w-1,105,w+5,98,w+7,113,w-1,112);
                 });
-                // The cheek tapers from just below the temple, with a smooth tangent
-                // through the chin even as the eyes and face turn toward the hand.
-                V(Mix(skin,Cream,57),warm,-w,100,-w,35,w,35,w,100,
-                    w,jaw,turn+curve,c,turn,c,turn-curve,c,-w,jaw,-w,100);
-                B(Mix(shadow,warm,61),-w+1,99,-51,57,51,54,w-1,99,
-                    44,96,36,97,24,102,16,103,3,97,-12,102,-33,95,-47,102,-w+1,99);
-                var state=g.Save();g.TranslateTransform(turn,0);
-                Pair(s=>{
-                    float cx=30-turn*s*.62f,cy=adult?130:134;
-                    for(int k=0;k<5;k++)
-                        E(Color.FromArgb(adult?17:27,C(0xff7596)),cx,cy,11.7f-1.4f*k,6.2f-k*.8f);
-                    if(!adult || id==11)for(int i=-1;i<=1;i++)Line(C(0xef887d),1.45f,cx+i*4,cy+1,cx+i*4+1.2f,cy-2);
-                    if(id==9)for(int j=0;j<4;j++)E(C(0xb96650),19+j*4,134+(j*3)%5,1.25f,1);
-                    Eye(s,turn);
+                V(Mix(skin,shadow,22),milk,-w,93,-w,18,w,18,w,93,
+                    w+2,cheek,r+turn,chin,turn,chin,turn-r,chin,-w-2,cheek,-w,93);
+                var save=g.Save();g.TranslateTransform(turn,y);
+                Pair(side=>{
+                    float boost=mood==1?1.25f:1;
+                    float x=43-turn*side*.6f;
+                    // Warm, soft edged cheeks with a reflected dot of light.
+                    for(int n=0;n<7;n++)E(Color.FromArgb((int)(boost*(n<3?18:22)),C(0xff657b)),x,13,21-n*2,12-n*1.22f);
+                    if(face==7)for(int k=0;k<4;k++)E(C(0xbd7158),32+k*5,15+k%2*3,1.3f,1.2f);
+                    else {
+                        for(int k=-1;k<=1;k++)Line(Color.FromArgb(145,C(0xf27678)),1.35f,x+k*5-1.6f,15,x+k*5+.5f,10);
+                        E(Color.FromArgb(207,White),x+5,10,2.3f,1.45f);
+                    }
+                    var eye=g.Save();
+                    g.TranslateTransform(Span[face]-turn*side*.2f,0);
+                    DrawEye(side,turn);
+                    g.Restore(eye);
                 });
-                if(id==5||id==10)E(Ink,27,131,1.35f,1.35f);
-                if(id==6)Arc(lip,1.6f,-31,127,-30,129,-29,131,-28,133);
-                float y=adult?144:142;
-                if(adult)Line(Mix(skin,shadow,43),1.3f,-.4f,134,1.5f,135);
-                if(mood==2){
-                    E(Mix(shadow,Ink,43),0,y,3.2f,2.4f);
-                }else if(mood==3||mood==1||action==1||id==2||id==9){
-                    float r=adult?6.4f:7.3f;
-                    V(C(0x912e57),Pink,-r,y-3,-r*.4f,y-1,r*.7f,y-2,r,y-4,
-                        r*.8f,y+9,-r*.72f,y+10,-r,y-3);
-                    B(Pink,-r*.61f,y+2,-r*.32f,y,r*.3f,y,r*.65f,y+2,r*.3f,y+7,-r*.4f,y+7,-r*.61f,y+2);
-                    if(face==0)F(White,-7,y-2,-4,y+1,-2,y-2);
-                }else if(face==0){
-                    Arc(Ink,2.6f,-7,y-1,-5,y+3,-2,y+3,0,y);
-                    Arc(Ink,2.6f,0,y,2,y+3,5,y+2,7,y-2);
-                }else{
-                    float smile=(face==3?1.1f:face==1?2.7f:3.4f);
-                    if(face==4)Arc(Color.FromArgb(110,lip),3.4f,-6,y+1,-2,y+4,1,y+4,5,y+1);
-                    Arc(Mix(Ink,lip,22),2.3f,-7,y,-3,y+smile,4,y+smile,9,y-(face==5?3:1));
-                }
-                g.Restore(state);
+                if(face==7)Pair(side=>{
+                    using(var p=PenFor(Mix(Ink,hd,55),2.4f))g.DrawEllipse(p,10,-17,42,36);
+                    Line(hd,2,51,-4,67,-9);Arc(hd,2,0,-2,3,-2,8,0,10,1);
+                    Arc(White,2.2f,15,-6,15,-8,19,-12,21,-12);
+                    E(Gold,52,-4,2.7f,2.7f);
+                });
+                if(id==5||id==10||face==8)E(Ink,31,14,1.45f,1.45f);
+                if(face==10)Glint(-38,14,4.5f,iris);
+                if(face==13){Line(Ice,2.6f,39,15,47,9);Line(d,2.4f,45,16,51,12);}
+                g.TranslateTransform(gaze*.55f,124-y);
+                Lips();
+                g.Restore(save);
             }
-
-            void Eye(int s,float turn)
+            void Lips()
             {
-                var state=g.Save();
-                float center=face==0?22.5f:face==1?23:face==3?22:22.7f;
-                float height=face==0?.96f:face==1?.94f:face==2?.86f:face==3?.72f:face==4?.77f:.79f;
-                g.TranslateTransform(center-turn*s*.25f,adult?116:118);
-                g.ScaleTransform((1-s*turn*.009f)*(adult?.905f:.88f),1);
-                g.RotateTransform(face==1?9:face==3?-5:face==4?-3:face==5?-8:face==2?-3:1);
-                float brow=face==5?-17:face==1?-25:-22;
-                Arc(hd,2.1f,-13,brow,-7,-25,6,-25,13,face==1?-21:-23);
-                if(mood==2||blink||action==2&&s>0||mood==1&&(s<0||face==1||face==2)){
-                    float arch=mood==2||blink?10:-13;
-                    Arc(Ink,4.5f,-14,1,-7,arch,7,arch,16,1);
-                    F(Ink,12,0,22,-4,17,3,21,3,13,5);
-                    g.Restore(state);return;
+                Color rim=Mix(Ink,lip,54);
+                bool joyful=mood==3 || action==3 || mood==1;
+                bool laugh=Grinning;
+                if(mood==2 || action==6){
+                    E(rim,0,2,3.2f,2.7f);E(Pink,0,2.4f,2.1f,1.5f);return;
                 }
-                g.ScaleTransform(1,height);
-                float x=(gaze*.84f+turn*.18f)*s-.5f;
-                var dark=Mix(iris,Night,73);
-                using(var p=Curve(new float[]{-17,4,-17,-17,6,-23,16,-10,21,9,11,17,-1,17,-10,17,-16,12,-17,4})){
-                    var local=g.Save();
-                    g.SetClip(p,CombineMode.Intersect);
-                    E(White,1,0,23,24);
-                    E(dark,x,-1,14.1f,18.1f);
-                    E(iris,x,1,12.4f,14.7f);
-                    E(Mix(iris,White,29),x,8,10.7f,7.5f);
-                    E(Mix(iris,Night,43),x,-4,13,13);
-                    E(Night,x,-4,8.3f,12.1f);
-                    E(Color.FromArgb(122,Night),1,-13,25,10);
-                    E(Mix(iris,Cream,62),x,12.5f,5.2f,1.8f);
-                    E(White,x-s*5,-7,4.7f,4.6f);
-                    E(White,x-s*9,-1,1.7f,1.7f);
-                    Glint(x+s*6,6,3.7f,White);
-                    if(face==0||mood==3)Glint(x,1,mood==3?8:4.4f,PaleGold);
-                    g.Restore(local);
+                if(!joyful&&signature&&(id==6||id==8||id==16)){
+                    if(id==6){
+                        Arc(rim,2,-4,0,0,-3,2,-2,4,1);Line(rim,2,4,1,6,-3);
+                        Arc(Color.FromArgb(145,lip),1.5f,41,12,45,12,49,9,49,5);
+                    }else Arc(rim,2.1f,-4,2,0,-1,1,-2,5,1);
+                }else if(joyful||laugh||Posing&&(id==0||id==4||id==10||id==11||id==12||id==15||id==20)){
+                    float a=laugh?13:id==4?6:id==0?10.5f:9;
+                    float b=laugh?14:id==4?9:11+breath;
+                    using(var p=Curve(new[]{-a,-4f,-a*.4f,-1,a*.4f,-1,a,-4,
+                        a+1,b+4,-a-1,b+4,-a,-4})){
+                        using(var brush=new SolidBrush(C(0xc64963)))g.FillPath(brush,p);
+                        var mouth=g.Save();g.SetClip(p,CombineMode.Intersect);
+                        E(C(0xff9499),0,b-2,a,b*.73f);
+                        if(id==0||face==11||mood==3)Pair(s=>F(Cream,a*.46f,-2.3f,a*.7f,1.5f,a*.93f,-3.4f));
+                        g.Restore(mouth);
+                        using(var pen=PenFor(rim,1.5f))g.DrawPath(pen,p);
+                    }
+                }else if(face==9||face==11||id==13||face==15||id==0||id==20){
+                    Pair(s=>Arc(rim,2,0,1,2,5,6,4,7,.4f));
+                }else if(face==12||id==7||face==14||face==1){
+                    E(rim,0,1,3.2f,4.4f);E(C(0xff9996),0,1.4f,2,3);
+                }else Arc(rim,2,-6,0,-3,3,2,4,6,-.3f);
+            }
+            void DrawEye(int side,float turn)
+            {
+                bool grin=Grinning;
+                bool wink=action==2 && side>0 || mood==1&&side<0 || Posing&&id==11&&side<0;
+                bool relax=mood==2||action==6||blink;
+                bool stern=face==5||face==13||signature&&(id==0||id==8);
+                bool flat=face==10||signature&&(id==6||id==7||id==8||id==1);
+                float open=Aperture[face]*(signature&&id<12?Opening[id]:1);
+                if(action==5||action==4)open=Math.Min(1.1f,open+.24f);
+                else if(Posing&&id==0)open*=.84f;
+                else if(mood==0&&action==0&&expressionFrame>52)
+                    open*=1-.19f*(float)Math.Sin((expressionFrame-52)*Math.PI/20);
+                float look=(gaze*.8f+turn*.2f)*side-.8f;
+                float a=Angle[face]+(stern?id==0?-11:-6:0);
+                g.RotateTransform(a);
+                Color liner=Mix(Ink,hd,18);
+                float brow=stern?-14:face==1||face==12?-25:-21;
+                Arc(Mix(hd,lip,24),2.5f,-14,brow,-7,brow-3,5,-26,13,-21);
+                if(relax||wink||grin){
+                    float e=relax?10:-13;
+                    float dy=relax?0:4;
+                    Arc(liner,4.9f,-16,dy,-8,e,9,e,18,dy);
+                    F(liner,10,dy+(relax?3:-4),23,dy-3,17,dy+4);
+                    return;
                 }
-                Arc(Mix(shadow,Ink,17),1.24f,-13,-14,-4,-23,10,-22,16,-15);
-                B(Ink,-17,4,-17,-17,5,-24,17,-12,19,-9,19,-4,17,2,11,-17,-8,-19,-17,4);
-                F(Ink,9,-15,23,-17,17,-9,24,-10,17,-2);
-                if(adult){
-                    B(Night,-15,-5,-8,-18,9,-13,23,-18,19,-14,18,-11,16,-8,8,-14,-6,-13,-15,-5);
-                    Arc(Mix(Ink,lip,30),1.6f,-8,16,-3,18,11,18,15,10);
-                    Line(Ink,1.6f,12,14,15,16);
+                if(face==9){
+                    E(Ink,look,0,8,10);E(C(0x9d5770),look,5,6,4);
+                    E(White,look-side*3,-4,3.4f,3.4f);E(Cream,look+side*3,5,1.5f,1.5f);return;
                 }
-                g.Restore(state);
+                float top=-16*open,corner=flat?top+2:top+7;
+                float outer=flat?top+1:top+5;
+                float low=14.6f*open;
+                float high=flat?top:top-5;
+                bool soft=face==0||face==6||face==12||face==14;
+                if(soft){corner+=5;outer+=3;high-=2;}
+                if(face==7)g.ScaleTransform(.87f,.93f);
+                // A low upper lid and a much flatter lower edge produce a half-lidded
+                // expression without shrinking the iris or the catchlights.
+                using(var p=Curve(new[]{-18f,corner,-13,high,7,high,18,outer,
+                                  18,low-2,12,low+1,0,low,-12,low,-18,low-2,-18,corner})){
+                    var saved=g.Save();g.SetClip(p,CombineMode.Intersect);
+                    E(White,0,0,26,26);
+                    int core=face==11||face==15?3:6;
+                    E(Mix(iris,Ink,61),look,-2,14.6f,18.8f);
+                    E(iris,look,-.6f,13,16.8f);
+                    E(Mix(iris,White,22),look,low-5,11.9f,7.1f);
+                    E(Mix(iris,Cream,57),look,low-2.4f,9.6f,4.3f);
+                    E(Mix(iris,Night,47),look,-8,13.5f,11.4f);
+                    E(Night,look,-4,core,9.9f);
+                    E(Color.FromArgb(99,Ink),0,top,24,7.2f);
+                    E(White,look-side*6,top+6.2f,4.6f,4.3f);
+                    E(White,look-side*9,top+12,1.4f,1.3f);
+                    Glint(look+side*6,low-5,3.9f,White);
+                    if(mood==3||face==6)Glint(look,1,5.9f,PaleGold);
+                    if(face==12||face==14)E(White,11,low-2,5,2);
+                    g.Restore(saved);
+                }
+                Arc(Color.FromArgb(128,Mix(lip,skin,45)),1.5f,-15,top-3,-7,high-5,8,high-4,15,top-4);
+                B(liner,-18,corner+4,-19,high-3,7,high-3,19,outer-3,
+                  20,outer+1,19,outer+5,17,outer+6,9,high+1,-9,high+1,-18,corner+4);
+                F(liner,8,top,24,outer-4,18,outer+3,22,outer+2,17,outer+7);
+                Arc(Color.FromArgb(135,lip),1.4f,10,low,14,low,16,low-2,17,low-4);
             }
         }
     }
